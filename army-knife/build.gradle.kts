@@ -66,9 +66,9 @@ dependencies {
     implementation(libs.androidx.compose.ui.text)
 
 
-    debugApi(libs.androidx.compose.ui.tooling)
-    debugApi(libs.androidx.compose.ui.test.manifest)
-    debugApi(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.tooling)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+    testImplementation(libs.androidx.compose.ui.test.junit4)
 
     testImplementation(libs.junit)
     testImplementation(libs.junit.jupiter)
