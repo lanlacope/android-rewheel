@@ -1,11 +1,11 @@
 package io.github.lanlacope.rewheel.ui.button.combined
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Indication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.Interaction
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonElevation
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.LocalAbsoluteTonalElevation
 import androidx.compose.material3.LocalContentColor
@@ -49,6 +50,31 @@ import androidx.compose.ui.unit.dp
 
 // TODO: ButtonElevationに対応
 
+/**
+ * @see androidx.compose.material3.Button
+ * @param onClick called when this button is clicked
+ * @param onLongClick will be called when this button is long-clicked
+ * @param onDoubleClick will be called when this button is  double-clicked
+ * @param modifier the [Modifier] to be applied to this button
+ * @param enabled controls the enabled state of this button. When `false`, this component will not
+ *   respond to user input, and it will appear visually disabled and disabled to accessibility
+ *   services.
+ * @param shape defines the shape of this button's container, border (when [border] is not null),
+ *   and shadow (when using [elevation])
+ * @param colors [ButtonColors] that will be used to resolve the colors for this button in different
+ *   states. See [ButtonDefaults.buttonColors].
+ * @param elevation [ButtonElevation] used to resolve the elevation for this button in different
+ *   states. This controls the size of the shadow below the button. See
+ *   [ButtonElevation.shadowElevation].
+ * @param border the border to draw around the container of this button
+ * @param contentPadding the spacing values to apply internally between the container and the
+ *   content
+ * @param interactionSource an optional hoisted [MutableInteractionSource] for observing and
+ *   emitting [Interaction]s for this button. You can use this to change the button's appearance or
+ *   preview the button in different states. Note that if `null` is provided, interactions will
+ *   still happen internally.
+ * @param content The content displayed on the button, expected to be text, icon or image.
+ */
 @Composable
 fun CombinedButton(
     modifier: Modifier = Modifier,
@@ -103,6 +129,32 @@ fun CombinedButton(
     }
 }
 
+/**
+ * Surface for combined-clickable composes
+ * @param onClick callback to be called when the surface is clicked
+ * @param onLongClick callback to be called when the surface is long-clicked
+ * @param onDoubleClick callback to be called when the surface is double-clicked
+ * @param modifier Modifier to be applied to the layout corresponding to the surface
+ * @param enabled Controls the enabled state of the surface. When `false`, this surface will not be
+ *   clickable
+ * @param shape Defines the surface's shape as well its shadow. A shadow is only displayed if the
+ *   [tonalElevation] is greater than zero.
+ * @param color The background color. Use [Color.Transparent] to have no color.
+ * @param contentColor The preferred content color provided by this Surface to its children.
+ *   Defaults to either the matching content color for [color], or if [color] is not a color from
+ *   the theme, this will keep the same value set above this Surface.
+ * @param border Optional border to draw on top of the surface
+ * @param tonalElevation When [color] is [ColorScheme.surface], a higher the elevation will result
+ *   in a darker color in light theme and lighter color in dark theme.
+ * @param shadowElevation The size of the shadow below the surface. Note that It will not affect z
+ *   index of the Surface. If you want to change the drawing order you can use `Modifier.zIndex`.
+ * @param interactionSource an optional hoisted [MutableInteractionSource] for observing and
+ *   emitting [Interaction]s for this surface. You can use this to change the surface's appearance
+ *   or preview the surface in different states. Note that if `null` is provided, interactions will
+ *   still happen internally.
+ * @param content The content to be displayed on this Surface
+ * @see androidx.compose.material3.Surface
+ */
 @Composable
 @NonRestartableComposable
 internal fun CombinedSurface(
@@ -152,6 +204,9 @@ internal fun CombinedSurface(
     }
 }
 
+/**
+ * Copied private method [androidx.compose.material3.surface]
+ */
 @Stable
 object CombinedButton fun Modifier.surface(
     shape: Shape,
@@ -164,10 +219,17 @@ object CombinedButton fun Modifier.surface(
     .background(color = backgroundColor, shape = shape)
     .clip(shape)
 
+/**
+ * Copied internal method
+ * @see androidx.compose.material3.surfaceColorAtElevation
+ */
 @Composable
 internal fun surfaceColorAtElevation(color: Color, elevation: Dp): Color =
     MaterialTheme.colorScheme.applyTonalElevation(color, elevation)
 
+/**
+ * Copied internal method [androidx.compose.material3.applyTonalElevation]
+ */
 @Composable
 @ReadOnlyComposable
 internal fun ColorScheme.applyTonalElevation(backgroundColor: Color, elevation: Dp): Color {
@@ -179,6 +241,9 @@ internal fun ColorScheme.applyTonalElevation(backgroundColor: Color, elevation: 
     }
 }
 
+/**
+ * Copied internal method [androidx.compose.material3.internal.ProvideContentColorTextStyle]
+ */
 @Composable
 internal fun ProvideContentColorTextStyle(
     contentColor: Color,
