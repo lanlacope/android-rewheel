@@ -130,7 +130,7 @@ fun CombinedButton(
 }
 
 /**
- * Surface for combined-clickable composes
+ * Surface for combined-clickable composes.
  * @param onClick callback to be called when the surface is clicked
  * @param onLongClick callback to be called when the surface is long-clicked
  * @param onDoubleClick callback to be called when the surface is double-clicked
@@ -150,8 +150,7 @@ fun CombinedButton(
  *   index of the Surface. If you want to change the drawing order you can use `Modifier.zIndex`.
  * @param interactionSource an optional hoisted [MutableInteractionSource] for observing and
  *   emitting [Interaction]s for this surface. You can use this to change the surface's appearance
- *   or preview the surface in different states. Note that if `null` is provided, interactions will
- *   still happen internally.
+ *   or preview the surface in different states.
  * @param content The content to be displayed on this Surface
  * @see androidx.compose.material3.Surface
  */
@@ -169,7 +168,6 @@ internal fun CombinedSurface(
     tonalElevation: Dp = 0.0.dp,
     shadowElevation: Dp = 0.0.dp,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
-    indication: Indication? = ripple(),
     border: BorderStroke? = null,
     content: @Composable () -> Unit,
 ) {
@@ -194,7 +192,7 @@ internal fun CombinedSurface(
                 onClick = onClick ?: { },
                 onLongClick = onLongClick,
                 onDoubleClick = onDoubleClick,
-                indication = indication,
+                indication = ripple(),
                 interactionSource = interactionSource
             ),
             propagateMinConstraints = true
