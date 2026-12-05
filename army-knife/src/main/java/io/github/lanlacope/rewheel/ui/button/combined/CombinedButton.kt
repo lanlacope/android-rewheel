@@ -1,7 +1,6 @@
 package io.github.lanlacope.rewheel.ui.button.combined
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Indication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -23,6 +22,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.LocalTonalElevationEnabled
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.contentColorFor
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.ripple
@@ -134,7 +134,7 @@ fun CombinedButton(
 }
 
 /**
- * A [androidx.compose.material3.Surface] for combined-clickable composes.
+ * A [Surface] for combined-clickable composes.
  * @param onClick callback to be called when the surface is clicked
  * @param onLongClick callback to be called when the surface is long-clicked
  * @param onDoubleClick callback to be called when the surface is double-clicked
