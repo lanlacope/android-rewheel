@@ -92,52 +92,6 @@ fun DrawScope.drawTri(
     )
 }
 
-fun DrawScope.drawTriFromCenter(
-    brush: Brush,
-    center: Offset = this.center,
-    size: Size = this.size,
-    @FloatRange(from = 0.0, to = 1.0) alpha: Float = 1.0f,
-    style: DrawStyle = Fill,
-    colorFilter: ColorFilter? = null,
-    blendMode: BlendMode = DefaultBlendMode,
-) {
-    drawTri(
-        brush = brush,
-        topLeft = Offset(
-            x = center.x - size.width / 2f,
-            y = center.y - size.height / 2f,
-        ),
-        size = size,
-        alpha = alpha,
-        style = style,
-        colorFilter = colorFilter,
-        blendMode = blendMode,
-    )
-}
-
-fun DrawScope.drawTriFromCenter(
-    color: Color,
-    center: Offset = this.center,
-    size: Size = this.size,
-    @FloatRange(from = 0.0, to = 1.0) alpha: Float = 1.0f,
-    style: DrawStyle = Fill,
-    colorFilter: ColorFilter? = null,
-    blendMode: BlendMode = DefaultBlendMode,
-) {
-    drawTri(
-        color = color,
-        topLeft = Offset(
-            x = center.x - size.width / 2f,
-            y = center.y - size.height / 2f,
-        ),
-        size = size,
-        alpha = alpha,
-        style = style,
-        colorFilter = colorFilter,
-        blendMode = blendMode,
-    )
-}
-
 /** Helper method to draw a triangle with the given offset and size */
 private fun trianglePath(topLeft: Offset, size: Size): Path =
     Path().apply {
