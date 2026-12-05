@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
  * A [Box] with clickable features.
  *
  * @param onClick called when this box is clicked
+ * @param innerPadding The padding applied between the bounds of the [Box] and layout's children.
  * @param modifier The modifier to be applied to the layout.
  * @param contentAlignment The default alignment inside the Box.
  * @param propagateMinConstraints Whether the incoming min constraints should be passed to content.

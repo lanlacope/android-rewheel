@@ -15,10 +15,11 @@ import androidx.compose.ui.Modifier
  * @param onClick called when this box is clicked
  * @param onLongClick will be called when this box is long-clicked
  * @param onDoubleClick will be called when this box is  double-clicked
+ * @param innerPadding The padding applied between the bounds of the [Box] and layout's children.
  * @param modifier The modifier to be applied to the layout.
  * @param contentAlignment The default alignment inside the Box.
  * @param propagateMinConstraints Whether the incoming min constraints should be passed to content.
- * @param content The content of the [CombinedBoxButton].
+ * @param content The content of the [Box].
  *
  * @see androidx.compose.foundation.layout.Box
  * @see androidx.compose.foundation.combinedClickable
