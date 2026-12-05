@@ -1,4 +1,4 @@
-package io.github.lanlacope.rewheel.composeable.ui.click
+package io.github.lanlacope.rewheel.ui.button
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.clickable
@@ -9,6 +9,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
+/**
+ * A [Box] with clickable features.
+ *
+ * @param onClick called when this box is clicked
+ * @param modifier The modifier to be applied to the layout.
+ * @param contentAlignment The default alignment inside the Box.
+ * @param propagateMinConstraints Whether the incoming min constraints should be passed to content.
+ * @param content The content of the [Box].
+ *
+ * @see androidx.compose.foundation.layout.Box
+ * @see androidx.compose.foundation.clickable
+ */
 @Composable
 inline fun BoxButton(
     noinline onClick: () -> Unit,
@@ -30,6 +42,15 @@ inline fun BoxButton(
     )
 }
 
+/**
+ * A [Box] with no content that can participate in layout, and with clickable features.
+ *
+ * @param onClick called when this box is clicked
+ * @param modifier The modifier to be applied to the layout.
+ *
+ * @see androidx.compose.foundation.layout.Box
+ * @see androidx.compose.foundation.clickable
+ */
 @Composable
 fun BoxButton(
     onClick: () -> Unit,

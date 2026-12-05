@@ -51,7 +51,8 @@ import androidx.compose.ui.unit.dp
 // TODO: ButtonElevationに対応
 
 /**
- * @see androidx.compose.material3.Button
+ * A [androidx.compose.material3.Button] with combined-clickable features.
+ *
  * @param onClick called when this button is clicked
  * @param onLongClick will be called when this button is long-clicked
  * @param onDoubleClick will be called when this button is  double-clicked
@@ -74,6 +75,9 @@ import androidx.compose.ui.unit.dp
  *   preview the button in different states. Note that if `null` is provided, interactions will
  *   still happen internally.
  * @param content The content displayed on the button, expected to be text, icon or image.
+ *
+ * @see androidx.compose.material3.Button
+ * @see androidx.compose.foundation.combinedClickable
  */
 @Composable
 fun CombinedButton(
@@ -130,7 +134,7 @@ fun CombinedButton(
 }
 
 /**
- * Surface for combined-clickable composes.
+ * A [androidx.compose.material3.Surface] for combined-clickable composes.
  * @param onClick callback to be called when the surface is clicked
  * @param onLongClick callback to be called when the surface is long-clicked
  * @param onDoubleClick callback to be called when the surface is double-clicked
@@ -152,6 +156,7 @@ fun CombinedButton(
  *   emitting [Interaction]s for this surface. You can use this to change the surface's appearance
  *   or preview the surface in different states.
  * @param content The content to be displayed on this Surface
+ *
  * @see androidx.compose.material3.Surface
  */
 @Composable
@@ -218,8 +223,7 @@ object CombinedButton fun Modifier.surface(
     .clip(shape)
 
 /**
- * Copied internal method
- * @see androidx.compose.material3.surfaceColorAtElevation
+ * Copied internal method [androidx.compose.material3.surfaceColorAtElevation]
  */
 @Composable
 internal fun surfaceColorAtElevation(color: Color, elevation: Dp): Color =
