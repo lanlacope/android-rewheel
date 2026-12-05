@@ -14,7 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.IntOffset
-import io.github.lanlacope.rewheel.composeable.ui.click.BoxButton
+import io.github.lanlacope.rewheel.ui.button.BoxButton
 
 /*
  * items

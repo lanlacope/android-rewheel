@@ -18,7 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import io.github.lanlacope.rewheel.composeable.ui.click.BoxButton
+import io.github.lanlacope.rewheel.ui.button.BoxButton
 import io.github.lanlacope.rewheel.ui.busy.BusyRow
 import io.github.lanlacope.rewheel.ui.busy.itemsIndexed
 import kotlinx.coroutines.launch

@@ -20,7 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
-import io.github.lanlacope.rewheel.composeable.ui.click.BoxButton
+import io.github.lanlacope.rewheel.ui.button.BoxButton
 import io.github.lanlacope.rewheel.ui.animation.DrawUpAnimated
 import io.github.lanlacope.rewheel.ui.animation.FadeInAnimated
 

@@ -5,7 +5,7 @@ import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import io.github.lanlacope.rewheel.composeable.ui.click.BoxButton
+import io.github.lanlacope.rewheel.ui.button.BoxButton
 
 /*
  * clickableItems
