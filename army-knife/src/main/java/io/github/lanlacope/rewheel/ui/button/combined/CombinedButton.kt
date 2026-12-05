@@ -54,7 +54,8 @@ fun CombinedButton(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
-    onDoubleClick: (() -> Unit)? = null,    enabled: Boolean = true,
+    onDoubleClick: (() -> Unit)? = null,
+    enabled: Boolean = true,
     shape: Shape = ButtonDefaults.shape,
     colors: ButtonColors = ButtonDefaults.buttonColors(),
     // elevation: ButtonElevation? = ButtonDefaults.buttonElevation(),
@@ -102,7 +103,6 @@ fun CombinedButton(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 @NonRestartableComposable
 internal fun CombinedSurface(
@@ -126,7 +126,6 @@ internal fun CombinedSurface(
         LocalContentColor provides contentColor,
         LocalAbsoluteTonalElevation provides absoluteElevation
     ) {
-        @Suppress("DEPRECATION_ERROR")
         (Box(modifier = modifier
             .minimumInteractiveComponentSize()
             .surface(
