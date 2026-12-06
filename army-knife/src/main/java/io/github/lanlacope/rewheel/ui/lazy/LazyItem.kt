@@ -6,9 +6,26 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import io.github.lanlacope.rewheel.ui.button.BoxButton
+import io.github.lanlacope.rewheel.ui.lazy.items
 
-/*
- * clickableItems
+/**
+ * Adds a list of [items] with clickable features.
+ *
+ * @param onClick the callback to be called when a list item is clicked.
+ * @param items the data list
+ * @param key a factory of stable and unique keys representing the item. Using the same key for
+ *   multiple items in the list is not allowed. Type of the key should be saveable via Bundle on
+ *   Android. If null is passed the position in the list will represent the key. When you specify
+ *   the key the scroll position will be maintained based on the key, which means if you add/remove
+ *   items before the current visible item the item with the given key will be kept as the first
+ *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
+ * @param contentType a factory of the content types for the item. The item compositions of the same
+ *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ *   will be considered compatible.
+ * @param itemContent the content displayed by a single item
+ *
+ * @see androidx.compose.foundation.lazy.LazyListScope.items
+ * @see androidx.compose.foundation.clickable
  */
 inline fun <T> LazyListScope.items(
     items: List<T>,
@@ -26,6 +43,25 @@ inline fun <T> LazyListScope.items(
     }
 }
 
+/**
+ * Adds a list of [items] with clickable features, where the content of an item is aware of its index.
+ *
+ * @param onClick the callback to be called when a list item is clicked.
+ * @param items the data list
+ * @param key a factory of stable and unique keys representing the item. Using the same key for
+ *   multiple items in the list is not allowed. Type of the key should be saveable via Bundle on
+ *   Android. If null is passed the position in the list will represent the key. When you specify
+ *   the key the scroll position will be maintained based on the key, which means if you add/remove
+ *   items before the current visible item the item with the given key will be kept as the first
+ *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
+ * @param contentType a factory of the content types for the item. The item compositions of the same
+ *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ *   will be considered compatible.
+ * @param itemContent the content displayed by a single item
+ *
+ * @see androidx.compose.foundation.lazy.LazyListScope.itemsIndexed
+ * @see androidx.compose.foundation.clickable
+ */
 inline fun <T> LazyListScope.itemsIndexed(
     items: List<T>,
     crossinline onClick: ((index: Int, item: T) -> Unit),
@@ -42,6 +78,25 @@ inline fun <T> LazyListScope.itemsIndexed(
     }
 }
 
+/**
+ * Adds an array of [items] with clickable features.
+ *
+ * @param onClick the callback to be called when a list item is clicked.
+ * @param items the data array
+ * @param key a factory of stable and unique keys representing the item. Using the same key for
+ *   multiple items in the list is not allowed. Type of the key should be saveable via Bundle on
+ *   Android. If null is passed the position in the list will represent the key. When you specify
+ *   the key the scroll position will be maintained based on the key, which means if you add/remove
+ *   items before the current visible item the item with the given key will be kept as the first
+ *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
+ * @param contentType a factory of the content types for the item. The item compositions of the same
+ *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ *   will be considered compatible.
+ * @param itemContent the content displayed by a single item
+ *
+ * @see androidx.compose.foundation.lazy.LazyListScope.items
+ * @see androidx.compose.foundation.clickable
+ */
 inline fun <T> LazyListScope.items(
     items: Array<T>,
     crossinline onClick: ((item: T) -> Unit),
@@ -58,6 +113,25 @@ inline fun <T> LazyListScope.items(
     }
 }
 
+/**
+ * Adds an array of [items] with clickable features, where the content of an item is aware of its index.
+ *
+ * @param onClick the callback to be called when a list item is clicked.
+ * @param items the data array
+ * @param key a factory of stable and unique keys representing the item. Using the same key for
+ *   multiple items in the list is not allowed. Type of the key should be saveable via Bundle on
+ *   Android. If null is passed the position in the list will represent the key. When you specify
+ *   the key the scroll position will be maintained based on the key, which means if you add/remove
+ *   items before the current visible item the item with the given key will be kept as the first
+ *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
+ * @param contentType a factory of the content types for the item. The item compositions of the same
+ *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ *   will be considered compatible.
+ * @param itemContent the content displayed by a single item
+ *
+ * @see androidx.compose.foundation.lazy.LazyListScope.itemsIndexed
+ * @see androidx.compose.foundation.clickable
+ */
 inline fun <T> LazyListScope.itemsIndexed(
     items: Array<T>,
     crossinline onClick: ((index: Int, item: T) -> Unit),
@@ -75,8 +149,23 @@ inline fun <T> LazyListScope.itemsIndexed(
 }
 
 
-/*
- * animatedItems
+/**
+ * Adds a list of [items] with animation.
+ *
+ * @param items the data list
+ * @param key a factory of stable and unique keys representing the item. Using the same key for
+ *   multiple items in the list is not allowed. Type of the key should be saveable via Bundle on
+ *   Android. If null is passed the position in the list will represent the key. When you specify
+ *   the key the scroll position will be maintained based on the key, which means if you add/remove
+ *   items before the current visible item the item with the given key will be kept as the first
+ *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
+ * @param contentType a factory of the content types for the item. The item compositions of the same
+ *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ *   will be considered compatible.
+ * @param itemContent the content displayed by a single item
+ *
+ * @see androidx.compose.foundation.lazy.LazyListScope.items
+ * @see androidx.compose.foundation.lazy.LazyItemScope.animateItem
  */
 inline fun <T> LazyListScope.animatedItems(
     items: List<T>,
@@ -93,6 +182,24 @@ inline fun <T> LazyListScope.animatedItems(
     }
 }
 
+/**
+ * Adds a list of [items] with animation, where the content of an item is aware of its index.
+ *
+ * @param items the data list
+ * @param key a factory of stable and unique keys representing the item. Using the same key for
+ *   multiple items in the list is not allowed. Type of the key should be saveable via Bundle on
+ *   Android. If null is passed the position in the list will represent the key. When you specify
+ *   the key the scroll position will be maintained based on the key, which means if you add/remove
+ *   items before the current visible item the item with the given key will be kept as the first
+ *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
+ * @param contentType a factory of the content types for the item. The item compositions of the same
+ *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ *   will be considered compatible.
+ * @param itemContent the content displayed by a single item
+ *
+ * @see androidx.compose.foundation.lazy.LazyListScope.itemsIndexed
+ * @see androidx.compose.foundation.lazy.LazyItemScope.animateItem
+ */
 inline fun <T> LazyListScope.animatedItemsIndexed(
     items: List<T>,
     noinline key: ((index: Int, item: T) -> Any)? = null,
@@ -108,6 +215,24 @@ inline fun <T> LazyListScope.animatedItemsIndexed(
     }
 }
 
+/**
+ * Adds an array of [items] with animation.
+ *
+ * @param items the data array
+ * @param key a factory of stable and unique keys representing the item. Using the same key for
+ *   multiple items in the list is not allowed. Type of the key should be saveable via Bundle on
+ *   Android. If null is passed the position in the list will represent the key. When you specify
+ *   the key the scroll position will be maintained based on the key, which means if you add/remove
+ *   items before the current visible item the item with the given key will be kept as the first
+ *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
+ * @param contentType a factory of the content types for the item. The item compositions of the same
+ *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ *   will be considered compatible.
+ * @param itemContent the content displayed by a single item
+ *
+ * @see androidx.compose.foundation.lazy.LazyListScope.items
+ * @see androidx.compose.foundation.lazy.LazyItemScope.animateItem
+ */
 inline fun <T> LazyListScope.animatedItems(
     items: Array<T>,
     noinline key: ((item: T) -> Any)? = null,
@@ -123,6 +248,24 @@ inline fun <T> LazyListScope.animatedItems(
     }
 }
 
+/**
+ * Adds an array of [items] with animation, where the content of an item is aware of its index.
+ *
+ * @param items the data array
+ * @param key a factory of stable and unique keys representing the item. Using the same key for
+ *   multiple items in the list is not allowed. Type of the key should be saveable via Bundle on
+ *   Android. If null is passed the position in the list will represent the key. When you specify
+ *   the key the scroll position will be maintained based on the key, which means if you add/remove
+ *   items before the current visible item the item with the given key will be kept as the first
+ *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
+ * @param contentType a factory of the content types for the item. The item compositions of the same
+ *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ *   will be considered compatible.
+ * @param itemContent the content displayed by a single item
+ *
+ * @see androidx.compose.foundation.lazy.LazyListScope.itemsIndexed
+ * @see androidx.compose.foundation.lazy.LazyItemScope.animateItem
+ */
 inline fun <T> LazyListScope.animatedItemsIndexed(
     items: Array<T>,
     noinline key: ((index: Int, item: T) -> Any)? = null,
@@ -138,8 +281,25 @@ inline fun <T> LazyListScope.animatedItemsIndexed(
     }
 }
 
-/*
- * animatedClickableItems
+/**
+ * Adds a list of [items] with animation and clickable features.
+ *
+ * @param onClick the callback to be called when a list item is clicked.
+ * @param items the data list
+ * @param key a factory of stable and unique keys representing the item. Using the same key for
+ *   multiple items in the list is not allowed. Type of the key should be saveable via Bundle on
+ *   Android. If null is passed the position in the list will represent the key. When you specify
+ *   the key the scroll position will be maintained based on the key, which means if you add/remove
+ *   items before the current visible item the item with the given key will be kept as the first
+ *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
+ * @param contentType a factory of the content types for the item. The item compositions of the same
+ *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ *   will be considered compatible.
+ * @param itemContent the content displayed by a single item
+ *
+ * @see androidx.compose.foundation.lazy.LazyListScope.items
+ * @see androidx.compose.foundation.clickable
+ * @see androidx.compose.foundation.lazy.LazyItemScope.animateItem
  */
 inline fun <T> LazyListScope.animatedItems(
     items: List<T>,
@@ -160,6 +320,26 @@ inline fun <T> LazyListScope.animatedItems(
     }
 }
 
+/**
+ * Adds a list of [items] with animation and clickable features, where the content of an item is aware of its index.
+ *
+ * @param onClick the callback to be called when a list item is clicked.
+ * @param items the data list
+ * @param key a factory of stable and unique keys representing the item. Using the same key for
+ *   multiple items in the list is not allowed. Type of the key should be saveable via Bundle on
+ *   Android. If null is passed the position in the list will represent the key. When you specify
+ *   the key the scroll position will be maintained based on the key, which means if you add/remove
+ *   items before the current visible item the item with the given key will be kept as the first
+ *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
+ * @param contentType a factory of the content types for the item. The item compositions of the same
+ *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ *   will be considered compatible.
+ * @param itemContent the content displayed by a single item
+ *
+ * @see androidx.compose.foundation.lazy.LazyListScope.itemsIndexed
+ * @see androidx.compose.foundation.clickable
+ * @see androidx.compose.foundation.lazy.LazyItemScope.animateItem
+ */
 inline fun <T> LazyListScope.animatedItemsIndexed(
     items: List<T>,
     crossinline onClick: ((index: Int, item: T) -> Unit),
@@ -179,6 +359,26 @@ inline fun <T> LazyListScope.animatedItemsIndexed(
     }
 }
 
+/**
+ * Adds an array of [items] with animation and clickable features.
+ *
+ * @param onClick the callback to be called when a list item is clicked.
+ * @param items the data array
+ * @param key a factory of stable and unique keys representing the item. Using the same key for
+ *   multiple items in the list is not allowed. Type of the key should be saveable via Bundle on
+ *   Android. If null is passed the position in the list will represent the key. When you specify
+ *   the key the scroll position will be maintained based on the key, which means if you add/remove
+ *   items before the current visible item the item with the given key will be kept as the first
+ *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
+ * @param contentType a factory of the content types for the item. The item compositions of the same
+ *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ *   will be considered compatible.
+ * @param itemContent the content displayed by a single item
+ *
+ * @see androidx.compose.foundation.lazy.LazyListScope.items
+ * @see androidx.compose.foundation.clickable
+ * @see androidx.compose.foundation.lazy.LazyItemScope.animateItem
+ */
 inline fun <T> LazyListScope.animatedItems(
     items: Array<T>,
     crossinline onClick: ((item: T) -> Unit),
@@ -198,6 +398,26 @@ inline fun <T> LazyListScope.animatedItems(
     }
 }
 
+/**
+ * Adds an array of [items] with animation and clickable features, where the content of an item is aware of its index.
+ *
+ * @param onClick the callback to be called when a list item is clicked.
+ * @param items the data array
+ * @param key a factory of stable and unique keys representing the item. Using the same key for
+ *   multiple items in the list is not allowed. Type of the key should be saveable via Bundle on
+ *   Android. If null is passed the position in the list will represent the key. When you specify
+ *   the key the scroll position will be maintained based on the key, which means if you add/remove
+ *   items before the current visible item the item with the given key will be kept as the first
+ *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
+ * @param contentType a factory of the content types for the item. The item compositions of the same
+ *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ *   will be considered compatible.
+ * @param itemContent the content displayed by a single item
+ *
+ * @see androidx.compose.foundation.lazy.LazyListScope.itemsIndexed
+ * @see androidx.compose.foundation.clickable
+ * @see androidx.compose.foundation.lazy.LazyItemScope.animateItem
+ */
 inline fun <T> LazyListScope.animatedItemsIndexed(
     items: Array<T>,
     crossinline onClick: ((index: Int, item: T) -> Unit),
