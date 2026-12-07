@@ -17,9 +17,6 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import io.github.lanlacope.rewheel.ui.lazy.pager.LazyHorizontalPager
-import io.github.lanlacope.rewheel.ui.lazy.pager.LazyPagerScope
-import io.github.lanlacope.rewheel.ui.lazy.pager.LazyVerticalPager
 
 // TODO: stateの対応
 // TODO: スクロールの対応
