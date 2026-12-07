@@ -58,6 +58,7 @@ internal fun BusyList(
     content: BusyListScope.() -> Unit,
 ) {
     val scope = remember { BusyListScopeImpl() }
+    scope.items.clear()
     scope.content()
 
     Box(modifier = modifier) {
@@ -216,7 +217,6 @@ internal class BusyListScopeImpl : BusyListScope {
         contentType: (index: Int) -> Any?,
         itemContent: @Composable BusyItemScope.(index: Int) -> Unit,
     ) {
-        items.clear()
         for (i in 0 until count) {
             items.add { itemContent(i) }
         }
