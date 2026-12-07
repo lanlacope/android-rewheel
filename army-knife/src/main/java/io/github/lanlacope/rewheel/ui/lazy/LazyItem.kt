@@ -23,7 +23,7 @@ import io.github.lanlacope.rewheel.ui.button.BoxButton
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
- * @see androidx.compose.foundation.lazy.LazyListScope.items
+ * @see androidx.compose.foundation.lazy.items
  * @see androidx.compose.foundation.clickable
  */
 inline fun <T> LazyListScope.items(
@@ -58,7 +58,7 @@ inline fun <T> LazyListScope.items(
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
- * @see androidx.compose.foundation.lazy.LazyListScope.itemsIndexed
+ * @see androidx.compose.foundation.lazy.itemsIndexed
  * @see androidx.compose.foundation.clickable
  */
 inline fun <T> LazyListScope.itemsIndexed(
@@ -93,7 +93,7 @@ inline fun <T> LazyListScope.itemsIndexed(
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
- * @see androidx.compose.foundation.lazy.LazyListScope.items
+ * @see androidx.compose.foundation.lazy.items
  * @see androidx.compose.foundation.clickable
  */
 inline fun <T> LazyListScope.items(
@@ -128,7 +128,7 @@ inline fun <T> LazyListScope.items(
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
- * @see androidx.compose.foundation.lazy.LazyListScope.itemsIndexed
+ * @see androidx.compose.foundation.lazy.itemsIndexed
  * @see androidx.compose.foundation.clickable
  */
 inline fun <T> LazyListScope.itemsIndexed(
@@ -163,7 +163,7 @@ inline fun <T> LazyListScope.itemsIndexed(
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
- * @see androidx.compose.foundation.lazy.LazyListScope.items
+ * @see androidx.compose.foundation.lazy.items
  * @see androidx.compose.foundation.lazy.LazyItemScope.animateItem
  */
 inline fun <T> LazyListScope.animatedItems(
@@ -196,7 +196,7 @@ inline fun <T> LazyListScope.animatedItems(
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
- * @see androidx.compose.foundation.lazy.LazyListScope.itemsIndexed
+ * @see androidx.compose.foundation.lazy.itemsIndexed
  * @see androidx.compose.foundation.lazy.LazyItemScope.animateItem
  */
 inline fun <T> LazyListScope.animatedItemsIndexed(
@@ -229,7 +229,7 @@ inline fun <T> LazyListScope.animatedItemsIndexed(
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
- * @see androidx.compose.foundation.lazy.LazyListScope.items
+ * @see androidx.compose.foundation.lazy.items
  * @see androidx.compose.foundation.lazy.LazyItemScope.animateItem
  */
 inline fun <T> LazyListScope.animatedItems(
@@ -262,7 +262,7 @@ inline fun <T> LazyListScope.animatedItems(
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
- * @see androidx.compose.foundation.lazy.LazyListScope.itemsIndexed
+ * @see androidx.compose.foundation.lazy.itemsIndexed
  * @see androidx.compose.foundation.lazy.LazyItemScope.animateItem
  */
 inline fun <T> LazyListScope.animatedItemsIndexed(
@@ -296,7 +296,7 @@ inline fun <T> LazyListScope.animatedItemsIndexed(
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
- * @see androidx.compose.foundation.lazy.LazyListScope.items
+ * @see androidx.compose.foundation.lazy.items
  * @see androidx.compose.foundation.clickable
  * @see androidx.compose.foundation.lazy.LazyItemScope.animateItem
  */
@@ -335,7 +335,7 @@ inline fun <T> LazyListScope.animatedItems(
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
- * @see androidx.compose.foundation.lazy.LazyListScope.itemsIndexed
+ * @see androidx.compose.foundation.lazy.itemsIndexed
  * @see androidx.compose.foundation.clickable
  * @see androidx.compose.foundation.lazy.LazyItemScope.animateItem
  */
@@ -374,7 +374,7 @@ inline fun <T> LazyListScope.animatedItemsIndexed(
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
- * @see androidx.compose.foundation.lazy.LazyListScope.items
+ * @see androidx.compose.foundation.lazy.items
  * @see androidx.compose.foundation.clickable
  * @see androidx.compose.foundation.lazy.LazyItemScope.animateItem
  */
@@ -413,7 +413,7 @@ inline fun <T> LazyListScope.animatedItems(
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
- * @see androidx.compose.foundation.lazy.LazyListScope.itemsIndexed
+ * @see androidx.compose.foundation.lazy.itemsIndexed
  * @see androidx.compose.foundation.clickable
  * @see androidx.compose.foundation.lazy.LazyItemScope.animateItem
  */
