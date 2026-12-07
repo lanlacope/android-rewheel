@@ -28,8 +28,7 @@ import io.github.lanlacope.rewheel.ui.button.BoxButton
  *   the key the scroll position will be maintained based on the key, which means if you add/remove
  *   items before the current visible item the item with the given key will be kept as the first
  *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
- * @param contentType a factory of the content types for the item. The item compositions of the same
- *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ * @param contentType a factory of the content types for the item. Note that null is a valid type and items of such type
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
@@ -58,8 +57,7 @@ inline fun <T> BusyListScope.items(
  *   the key the scroll position will be maintained based on the key, which means if you add/remove
  *   items before the current visible item the item with the given key will be kept as the first
  *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
- * @param contentType a factory of the content types for the item. The item compositions of the same
- *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ * @param contentType a factory of the content types for the item. Note that null is a valid type and items of such type
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
@@ -88,8 +86,7 @@ inline fun <T> BusyListScope.itemsIndexed(
  *   the key the scroll position will be maintained based on the key, which means if you add/remove
  *   items before the current visible item the item with the given key will be kept as the first
  *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
- * @param contentType a factory of the content types for the item. The item compositions of the same
- *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ * @param contentType a factory of the content types for the item. Note that null is a valid type and items of such type
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
@@ -118,8 +115,7 @@ inline fun <T> BusyListScope.items(
  *   the key the scroll position will be maintained based on the key, which means if you add/remove
  *   items before the current visible item the item with the given key will be kept as the first
  *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
- * @param contentType a factory of the content types for the item. The item compositions of the same
- *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ * @param contentType a factory of the content types for the item. Note that null is a valid type and items of such type
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
@@ -150,8 +146,7 @@ inline fun <T> BusyListScope.itemsIndexed(
  *   the key the scroll position will be maintained based on the key, which means if you add/remove
  *   items before the current visible item the item with the given key will be kept as the first
  *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
- * @param contentType a factory of the content types for the item. The item compositions of the same
- *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ * @param contentType a factory of the content types for the item. Note that null is a valid type and items of such type
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
@@ -185,8 +180,7 @@ inline fun <T> BusyListScope.items(
  *   the key the scroll position will be maintained based on the key, which means if you add/remove
  *   items before the current visible item the item with the given key will be kept as the first
  *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
- * @param contentType a factory of the content types for the item. The item compositions of the same
- *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ * @param contentType a factory of the content types for the item. Note that null is a valid type and items of such type
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
@@ -220,8 +214,7 @@ inline fun <T> BusyListScope.itemsIndexed(
  *   the key the scroll position will be maintained based on the key, which means if you add/remove
  *   items before the current visible item the item with the given key will be kept as the first
  *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
- * @param contentType a factory of the content types for the item. The item compositions of the same
- *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ * @param contentType a factory of the content types for the item. Note that null is a valid type and items of such type
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
@@ -255,8 +248,7 @@ inline fun <T> BusyListScope.items(
  *   the key the scroll position will be maintained based on the key, which means if you add/remove
  *   items before the current visible item the item with the given key will be kept as the first
  *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
- * @param contentType a factory of the content types for the item. The item compositions of the same
- *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ * @param contentType a factory of the content types for the item. Note that null is a valid type and items of such type
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
@@ -289,8 +281,7 @@ inline fun <T> BusyListScope.itemsIndexed(
  *   the key the scroll position will be maintained based on the key, which means if you add/remove
  *   items before the current visible item the item with the given key will be kept as the first
  *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
- * @param contentType a factory of the content types for the item. The item compositions of the same
- *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ * @param contentType a factory of the content types for the item. Note that null is a valid type and items of such type
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
@@ -322,8 +313,7 @@ inline fun <T> BusyListScope.animatedItems(
  *   the key the scroll position will be maintained based on the key, which means if you add/remove
  *   items before the current visible item the item with the given key will be kept as the first
  *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
- * @param contentType a factory of the content types for the item. The item compositions of the same
- *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ * @param contentType a factory of the content types for the item. Note that null is a valid type and items of such type
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
@@ -355,8 +345,7 @@ inline fun <T> BusyListScope.animatedItemsIndexed(
  *   the key the scroll position will be maintained based on the key, which means if you add/remove
  *   items before the current visible item the item with the given key will be kept as the first
  *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
- * @param contentType a factory of the content types for the item. The item compositions of the same
- *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ * @param contentType a factory of the content types for the item. Note that null is a valid type and items of such type
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
@@ -388,8 +377,7 @@ inline fun <T> BusyListScope.animatedItems(
  *   the key the scroll position will be maintained based on the key, which means if you add/remove
  *   items before the current visible item the item with the given key will be kept as the first
  *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
- * @param contentType a factory of the content types for the item. The item compositions of the same
- *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ * @param contentType a factory of the content types for the item. Note that null is a valid type and items of such type
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
@@ -422,8 +410,7 @@ inline fun <T> BusyListScope.animatedItemsIndexed(
  *   the key the scroll position will be maintained based on the key, which means if you add/remove
  *   items before the current visible item the item with the given key will be kept as the first
  *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
- * @param contentType a factory of the content types for the item. The item compositions of the same
- *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ * @param contentType a factory of the content types for the item. Note that null is a valid type and items of such type
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
@@ -459,8 +446,7 @@ inline fun <T> BusyListScope.animatedItems(
  *   the key the scroll position will be maintained based on the key, which means if you add/remove
  *   items before the current visible item the item with the given key will be kept as the first
  *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
- * @param contentType a factory of the content types for the item. The item compositions of the same
- *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ * @param contentType a factory of the content types for the item. Note that null is a valid type and items of such type
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
@@ -496,8 +482,7 @@ inline fun <T> BusyListScope.animatedItemsIndexed(
  *   the key the scroll position will be maintained based on the key, which means if you add/remove
  *   items before the current visible item the item with the given key will be kept as the first
  *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
- * @param contentType a factory of the content types for the item. The item compositions of the same
- *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ * @param contentType a factory of the content types for the item. Note that null is a valid type and items of such type
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
@@ -533,8 +518,7 @@ inline fun <T> BusyListScope.animatedItems(
  *   the key the scroll position will be maintained based on the key, which means if you add/remove
  *   items before the current visible item the item with the given key will be kept as the first
  *   visible one. This can be overridden by calling 'requestScrollToItem' on the 'LazyListState'.
- * @param contentType a factory of the content types for the item. The item compositions of the same
- *   type could be reused more efficiently. Note that null is a valid type and items of such type
+ * @param contentType a factory of the content types for the item. Note that null is a valid type and items of such type
  *   will be considered compatible.
  * @param itemContent the content displayed by a single item
  *
@@ -561,7 +545,6 @@ inline fun <T> BusyListScope.animatedItemsIndexed(
 
 /**
  * Receiver scope being used by the item content parameter of [BusyColumn]/[BusyRow]
- *
  * @see androidx.compose.foundation.lazy.LazyItemScope
  */
 @Stable
