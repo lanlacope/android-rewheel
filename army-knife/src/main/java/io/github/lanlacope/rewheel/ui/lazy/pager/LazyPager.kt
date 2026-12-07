@@ -26,6 +26,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 
+/**
+ * @param modifier Modifier to be applied for the inner layout
+ * @param state State controlling the scroll position
+ * @param contentPadding The inner padding to be added for the whole content(not for each individual page)
+ * @param reverseLayout reverse the direction of scrolling and layout
+ * @param isVertical The layout orientation of the list
+ * @param userScrollEnabled Whether scrolling via the user gestures is allowed.
+ * @param horizontalAlignment The alignment to align items horizontally. Required when isVertical is true
+ * @param verticalArrangement The vertical arrangement for items. Required when isVertical is true
+ * @param verticalAlignment The alignment to align items vertically. Required when isVertical is false
+ * @param horizontalArrangement The horizontal arrangement for items. Required when isVertical is false
+ * @param content The content of the list
+ *
+ * @see androidx.compose.foundation.lazy.LazyList
+ * @see androidx.compose.foundation.pager.Pager
+ */
 @Composable
 internal fun LazyPager(
     modifier: Modifier,
@@ -71,8 +87,31 @@ internal fun LazyPager(
     }
 }
 
+/**
+ * Receiver scope which is used by [LazyVerticalPager] and [LazyHorizontalPager].
+ * @see androidx.compose.foundation.lazy.LazyListScope
+ * @see io.github.lanlacope.rewheel.ui.lazy.pager.LazyPagerScopeImpl
+ */
 interface LazyPagerScope {
 
+    /**
+     * Adds a single page.
+     *
+     * @param key a stable and unique key representing the page. Using the same key for multiple
+     *   pages in the list is not allowed. Type of the key should be saveable via Bundle on Android.
+     *   If null is passed the position in the list will represent the key. When you specify the key
+     *   the scroll position will be maintained based on the key, which means if you add/remove
+     *   pages before the current visible page the page with the given key will be kept as the first
+     *   visible one. This can be overridden by calling 'requestScrollTopage' on the
+     *   'LazyListState'.
+     * @param contentType the type of the content of this page. The page compositions of the same
+     *   type could be reused more efficiently. Note that null is a valid type and pages of such
+     *   type will be considered compatible.
+     * @param content the content of the page
+     *
+     * @see androidx.compose.foundation.lazy.LazyListScope.item
+     * @see io.github.lanlacope.rewheel.ui.lazy.pager.LazyPagerScopeImpl.page
+     */
     fun page(
         key: Any?,
         contentType: Any?,
@@ -81,6 +120,25 @@ interface LazyPagerScope {
         error("The method is not implemented")
     }
 
+    /**
+     * Adds a [count] of pages.
+     *
+     * @param count the pages count
+     * @param key a factory of stable and unique keys representing the page. Using the same key for
+     *   multiple pages in the list is not allowed. Type of the key should be saveable via Bundle on
+     *   Android. If null is passed the position in the list will represent the key. When you
+     *   specify the key the scroll position will be maintained based on the key, which means if you
+     *   add/remove pages before the current visible page the page with the given key will be kept
+     *   as the first visible one. This can be overridden by calling 'requestScrollTopage' on the
+     *   'LazyListState'.
+     * @param contentType a factory of the content types for the page. The page compositions of the
+     *   same type could be reused more efficiently. Note that null is a valid type and pages of
+     *   such type will be considered compatible.
+     * @param itemContent the content displayed by a single page
+     *
+     * @see androidx.compose.foundation.lazy.LazyListScope.items
+     * @see io.github.lanlacope.rewheel.ui.lazy.pager.LazyPagerScopeImpl.pages
+     */
     fun pages(
         count: Int,
         key: ((index: Int) -> Any)?,
@@ -99,11 +157,14 @@ interface LazyPagerScope {
     )
 }
 
-
+/**
+ * A basic implementation of [LazyPagerScope]
+ */
 internal class LazyPagerScopeImpl(
     private val lazyListScope: LazyListScope,
 ) : LazyPagerScope, LazyListScope by lazyListScope {
 
+    /** A basic implementation of [LazyPagerScope.page] */
     override fun page(
         key: Any?,
         contentType: Any?,
@@ -112,6 +173,7 @@ internal class LazyPagerScopeImpl(
         lazyListScope.item(key, contentType, content)
     }
 
+    /** A basic implementation of [LazyPagerScope.pages] */
     override fun pages(
         count: Int,
         key: ((index: Int) -> Any)?,
@@ -132,6 +194,10 @@ internal class LazyPagerScopeImpl(
     }
 }
 
+/**
+ * Helper method to control scrolling page in the [LazyPager]
+ * @see androidx.compose.foundation.pager.PagerDefaults.flingBehavior
+ */
 @Composable
 internal fun rememberLazyPagerFlingBehavior(
     state: LazyListState,
