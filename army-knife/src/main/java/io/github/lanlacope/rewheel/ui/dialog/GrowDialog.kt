@@ -1,5 +1,8 @@
 package io.github.lanlacope.rewheel.ui.dialog
 
+import android.os.Build
+import android.view.Window
+import android.view.WindowManager
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -25,7 +28,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
@@ -34,13 +36,22 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
+import androidx.core.view.WindowCompat
 
+/**
+ * Helper method to get the screen height
+ * @return the screen height at Dp
+ */
 @Composable
 private fun screenHeight(): Dp {
     val windowInfo =  LocalWindowInfo.current
     return windowInfo.containerDpSize.height
 }
 
+/**
+ * Helper method to get the ime height
+ * @return the ime height at Dp
+ */
 @Composable
 private fun imeHeight(): Dp = WindowInsets.ime.asPaddingValues().calculateBottomPadding()
 
@@ -281,8 +292,26 @@ fun GrowDialog(
     }
 }
 
-/*
- * : DialogProperties by DialogProperties(decorFitsSystemWindows: Boolean = false)
+/**
+ * Properties used to customize the behavior of a [GrowDialog].
+ *
+ * @property dismissOnBackPress whether the dialog can be dismissed by pressing the back or escape
+ *   buttons. If true, pressing the back button will call onDismissRequest.
+ * @property dismissOnClickOutside whether the dialog can be dismissed by clicking outside the
+ *   dialog's bounds. If true, clicking outside the dialog will call onDismissRequest.
+ * @property securePolicy Policy for setting [WindowManager.LayoutParams.FLAG_SECURE] on the
+ *   dialog's window.
+ * @property usePlatformDefaultWidth Whether the width of the dialog's content should be limited to
+ *   the platform default, which is smaller than the screen width. It is recommended to use
+ *   [decorFitsSystemWindows] set to `false` when [usePlatformDefaultWidth] is false to support
+ *   using the entire screen and avoiding UI glitches on some devices when the IME animates in.
+ * @property decorFitsSystemWindows Sets [WindowCompat.setDecorFitsSystemWindows] value. Set to
+ *   `false` to use WindowInsets. If `false`, the
+ *   [soft input mode][WindowManager.LayoutParams.softInputMode] will be changed to
+ *   [WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE] on [Build.VERSION_CODES.R] and below and
+ *   [WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING] on [Build.VERSION_CODES.S] and above.
+ *   [Window.isFloating] will be `false` when `decorFitsSystemWindows` is `false`.
+ * @property properties [DialogProperties]
  */
 class GrowDialogProperties(
     dismissOnBackPress: Boolean = true,
