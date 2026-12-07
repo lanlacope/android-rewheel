@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 // TODO: stateの対応
 // TODO: スクロールの対応
 // TODO: overscrollの対応
+// TODO: アニメーションの対応
 
 /**
  * A horizontally scrollable list that composes and measures all items, including those outside the visible viewport.. The

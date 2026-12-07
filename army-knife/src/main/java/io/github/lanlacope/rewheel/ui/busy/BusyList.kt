@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 
 // TODO: stateの対応
 // TODO: スクロールの対応
+// TODO: アニメーションの対応
 
 /**
  * @param modifier Modifier to be applied for the inner layout
