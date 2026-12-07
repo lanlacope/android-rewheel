@@ -26,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -35,7 +36,10 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 
 @Composable
-private fun screenHeight(): Dp = LocalConfiguration.current.screenHeightDp.dp
+private fun screenHeight(): Dp {
+    val windowInfo =  LocalWindowInfo.current
+    return windowInfo.containerDpSize.height
+}
 
 @Composable
 private fun imeHeight(): Dp = WindowInsets.ime.asPaddingValues().calculateBottomPadding()

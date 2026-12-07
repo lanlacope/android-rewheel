@@ -18,10 +18,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
+
+@Composable
+private fun screenHeight(): Dp {
+    val windowInfo =  LocalWindowInfo.current
+    return windowInfo.containerDpSize.height
+}
 
 @Composable
 fun BasicDialog(
@@ -35,8 +44,7 @@ fun BasicDialog(
             onDismissRequest = onDismissRequest,
             properties = properties
         ) {
-            val configuration = LocalConfiguration.current
-            val screenHeight = configuration.screenHeightDp.dp
+            val screenHeight = screenHeight()
 
             Surface(
                 modifier = Modifier
@@ -66,8 +74,7 @@ fun BasicDialog(
             onDismissRequest = onConfirm,
             properties = properties
         ) {
-            val configuration = LocalConfiguration.current
-            val screenHeight = configuration.screenHeightDp.dp
+            val screenHeight = screenHeight()
 
             Surface(
                 modifier = Modifier
@@ -127,8 +134,7 @@ fun BasicDialog(
             onDismissRequest = onCancel,
             properties = properties
         ) {
-            val configuration = LocalConfiguration.current
-            val screenHeight = configuration.screenHeightDp.dp
+            val screenHeight = screenHeight()
 
             Surface(
                 modifier = Modifier
